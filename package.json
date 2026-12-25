@@ -8,7 +8,7 @@
     "build": "tsc -b && vite build",
     "lint": "oxlint src",
     "preview": "vite preview",
-    "test": "node --test src/timeline.test.ts worker/index.test.js"
+    "test": "node --test src/timeline.test.ts src/plain.test.ts worker/index.test.js"
   },
   "dependencies": {
     "gsap": "^3.15.1",

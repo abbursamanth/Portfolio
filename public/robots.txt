@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://samanthabbur.cogniwire.tech/sitemap.xml
