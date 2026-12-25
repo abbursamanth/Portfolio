@@ -1,0 +1,83 @@
+:root { --pad: clamp(1.15rem, 2.6vw, 2.6rem); --bone: #f4ead8; --out: cubic-bezier(.16, 1, .3, 1); color-scheme: dark; }
+*, *::before, *::after { box-sizing: border-box; margin: 0; }
+html { background: #060505; -webkit-text-size-adjust: 100%; }
+body { font: 400 clamp(1rem, 1.18vw, 1.2rem)/1.5 'Anek Devanagari', system-ui, sans-serif; color: var(--bone); overflow-x: clip; }
+a, button { color: inherit; font: inherit; text-decoration: none; }
+button { background: none; border: 0; padding: 0; cursor: pointer; }
+:focus-visible { outline: 2px solid; outline-offset: 5px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+canvas { position: fixed; inset: 0; width: 100%; height: 100%; }
+.stop { height: 320vh; } .stop:last-child { height: 100vh; }
+
+header { position: fixed; z-index: 5; inset: 0 0 auto; padding: var(--pad); display: flex; align-items: center; gap: 1.8rem; }
+.home { margin-right: auto; font-weight: 700; font-stretch: 125%; font-size: 1.1rem; letter-spacing: -.02em; opacity: 0; transition: opacity .6s; } .inside .home, .home:focus-visible { opacity: 1; }
+header > :not(.home) { padding: .4rem 0; opacity: .85; transition: opacity .3s; } header > :hover { opacity: 1; }
+header button { display: flex; align-items: center; gap: .6rem; }
+.bars { display: flex; align-items: center; gap: 2px; height: 14px; } .bars b { width: 2px; height: 100%; background: currentColor; transform: scaleY(.18); transition: transform .4s; }
+.on b { animation: bar 1.1s ease-in-out infinite alternate; } .on b:nth-child(2) { animation-delay: -.5s; } .on b:nth-child(3) { animation-delay: -.8s; }
+@keyframes bar { from { transform: scaleY(.25); } to { transform: scaleY(1); } }
+
+.pill { display: inline-flex; align-items: center; min-height: 2.9rem; padding: .1rem 1.35rem 0; border-radius: 9rem; background: var(--bone); color: #17110d; transition: background .3s, color .3s, box-shadow .3s; pointer-events: auto; }
+.bare { background: rgb(8 6 5 / .35); color: var(--bone); box-shadow: inset 0 0 0 1px rgb(244 234 216 / .4); }
+@media (hover: hover) { .pill:hover { background: #fff; } .bare:hover { background: rgb(8 6 5 / .6); box-shadow: inset 0 0 0 1px var(--bone); } }
+
+.scene { position: fixed; z-index: 2; inset: 0; padding: var(--pad); pointer-events: none; visibility: hidden; transition: visibility 0s .7s; }
+.here { visibility: visible; transition-delay: 0s; }
+.say { position: absolute; left: var(--pad); bottom: var(--pad); width: 40vw; }
+.say > p { max-width: 27rem; }
+/* the world draws these pictures itself; the page keeps them for readers and for screens without 3D */
+.root:not(.plain) .pic { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); }
+.plain .pic { display: block; width: auto; height: auto; max-width: min(100%, 34vw); max-height: 40vh; margin-bottom: 1.6rem; }
+h2 { font-size: clamp(2.4rem, min(4.3vw, 8.4vh), 5.2rem); line-height: .92; font-weight: 700; font-stretch: 125%; letter-spacing: -.045em; margin-bottom: .3em; }
+.say p + p { margin-top: 1.1rem; }
+.word { display: inline-block; white-space: nowrap; margin-right: .22em; } .word:last-child { margin: 0; }
+.l { display: inline-block; opacity: 0; filter: blur(14px); transform: translateY(.22em); transition: opacity .45s, filter .45s, transform .45s; }
+.here .l { opacity: 1; filter: none; transform: none; transition: opacity .8s, filter 1s, transform 1.1s var(--out); transition-delay: calc(var(--n) * 28ms); }
+.past:not(.here) .l { transform: translateY(-.22em); }
+.scene p:not(.sr), .enter, aside, .marks { opacity: 0; transition: opacity .4s; } .here p:not(.sr), .here .enter, .here aside, .here .marks { opacity: 1; transition: opacity .9s .35s; }
+/* the chakra, small */
+aside { position: absolute; right: var(--pad); bottom: var(--pad); width: 16.5rem; font-size: .92em; }
+aside::before { content: ''; position: absolute; z-index: -1; inset: -3.5rem -4rem -4rem -4.5rem; background: radial-gradient(closest-side, rgb(5 3 4 / .74), rgb(5 3 4 / .5) 55%, transparent); }
+h3 { font-size: 1.15em; font-weight: 700; line-height: 1.3; margin-bottom: .25rem; } h3 span { margin-right: .4em; } b { font-weight: 700; }
+dl { display: grid; gap: .15rem; margin-top: .8rem; }
+dl div { display: grid; grid-template-columns: 5rem auto; } aside, .say { text-shadow: 0 0 14px rgb(0 0 0 / .55), 0 1px 3px rgb(0 0 0 / .4); } .pill { text-shadow: none; } dt { opacity: .8; } dd { margin: 0; font-weight: 700; }
+/* names beside the seven beads on his body */
+.marks { list-style: none; padding: 0; --reach: clamp(6.2rem, 18vw, 18rem); } .marks li { position: absolute; left: 0; top: 0; }
+.marks li::before { content: ''; position: absolute; left: 20px; top: 0; width: calc(var(--reach) - 30px); height: 1px; background: currentColor; opacity: .45; transform: scaleX(0); transform-origin: 0 0; transition: transform .8s var(--out) .3s; } .here .marks li::before { transform: none; }
+.marks span { position: absolute; left: var(--reach); translate: 0 -50%; font-weight: 700; line-height: 1; }
+
+.seal { position: absolute; left: 50%; top: 21vh; translate: -50% 0; border-radius: 50%; pointer-events: auto; opacity: 0; transition: opacity .4s; } .here .seal { opacity: 1; transition: opacity 1.4s .5s; }
+.seal img { display: block; width: clamp(3.4rem, 9.5vh, 5.6rem); height: auto; filter: drop-shadow(0 .4rem 1.4rem rgb(0 0 0 / .45)); }
+.hero .role { position: absolute; left: var(--pad); bottom: calc(var(--pad) + .7rem); }
+.enter { position: absolute; right: var(--pad); bottom: var(--pad); display: flex; gap: .7rem; } .enter p { padding-bottom: .7rem; }
+.root:not(.ready) .hero > :not(.sr) { opacity: 0; }
+.end h2 { position: absolute; left: var(--pad); bottom: calc(var(--pad) + 1.6rem); margin: 0; }
+.ways { position: absolute; right: var(--pad); bottom: calc(var(--pad) + 2.2rem); display: flex; flex-wrap: wrap; justify-content: flex-end; gap: .7rem; }
+.credit { position: absolute; left: var(--pad); right: var(--pad); bottom: 1.1rem; font-size: .75rem; line-height: 1.35; } .credit small { display: block; font-size: 1em; opacity: .7; } .made { font-size: 1rem; } .made a { pointer-events: auto; text-decoration: underline; font-weight: 700; text-underline-offset: .2em; }
+
+/* a spine: seven beads on a thread, root at the bottom */
+.thread { position: fixed; z-index: 4; right: calc(var(--pad) - 14px); top: 50%; translate: 0 -50%; display: flex; flex-direction: column-reverse; opacity: 0; visibility: hidden; transition: opacity .5s, visibility .5s; }
+.chakras .thread, .thread:focus-within { opacity: 1; visibility: visible; }
+.thread::before, .thread::after { content: ''; position: absolute; right: 13.5px; top: 18px; bottom: 18px; width: 1px; background: currentColor; opacity: .28; } .thread::after { opacity: 1; transform: scaleY(var(--climb, 0)); transform-origin: 50% 100%; }
+.thread a { position: relative; display: block; width: 28px; height: 36px; }
+.thread a::before { content: ''; position: absolute; z-index: 1; left: 50%; top: 50%; width: 7px; height: 7px; margin: -3.5px; border-radius: 9px; background: var(--bone); transition: transform .5s var(--out); }
+.thread a[data-now]::before { transform: scale(1.9); }
+.thread span { position: absolute; right: 34px; top: 50%; translate: 0 -50%; opacity: 0; transition: opacity .25s; pointer-events: none; }
+.thread a:focus-visible span { opacity: 1; } @media (hover: hover) { .thread a:hover span { opacity: 1; } }
+
+@media (max-aspect-ratio: 1/1) {
+  .seal { top: 12vh; } .seal img { width: 7.6vh; }
+  header { gap: min(1.2rem, 3vw); white-space: nowrap; }
+  .scene:has(dl)::before { content: ''; position: absolute; z-index: -1; inset: 45% 0 0; background: linear-gradient(transparent, rgb(0 0 0 / .62) 45%); }
+  .say { width: auto; right: calc(var(--pad) + 1.6rem); } h2 { font-size: clamp(2.1rem, 9.6vw, 5.4rem); }
+  .scene:has(dl) { display: flex; flex-direction: column; justify-content: flex-end; gap: 1rem; } .scene:has(dl) .say { position: static; }
+  .plain .pic { max-width: 52vw; max-height: 17vh; margin-bottom: .9rem; } .say p + p { margin-top: .8rem; }
+  aside { position: static; width: auto; } aside::before { display: none; } dl { display: none; } .marks { --reach: 5.7rem; font-size: .85rem; }
+  .end h2 { bottom: calc(var(--pad) + 9rem); } .ways { left: var(--pad); bottom: calc(var(--pad) + 5.3rem); justify-content: flex-start; }
+  .hero .role { left: 0; right: 0; text-align: center; bottom: calc(var(--pad) + 4rem); } .enter { left: 0; right: 0; justify-content: center; }
+}
+@media (max-height: 480px) { .seal { top: 9vh; } h2 { font-size: 2.2rem; } .say { width: 44vw; } .scene:has(dl) { font-size: .85rem; } .plain .pic { max-height: 34vh; margin-bottom: .7rem; } aside { right: calc(var(--pad) + 2.4rem); width: 13rem; } dl { display: none; } .credit small { display: none; } .thread a { height: 28px; } }
+@media (max-width: 379px) { header { font-size: .82rem; } .home { font-size: .95rem; } .scene:has(dl) { font-size: .86rem; gap: .8rem; } .scene:has(dl) h2 { font-size: 2rem; } }
+/* no 3D here: keep the words, lose the pictures */
+.plain canvas, .plain .marks { display: none; } .plain .hero h1 { position: absolute; width: auto; height: auto; clip-path: none; left: var(--pad); bottom: 7rem; font-size: clamp(3rem, 9vw, 10rem); line-height: .9; font-weight: 700; font-stretch: 125%; letter-spacing: -.045em; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }

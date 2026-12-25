@@ -1,0 +1,9 @@
+{
+  "$schema": "https://unpkg.com/wrangler/config-schema.json",
+  "name": "samanth-portfolio",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": false,
+  "routes": [{ "pattern": "samanthabbur.cogniwire.tech/*", "zone_name": "cogniwire.tech" }],
+  "assets": { "directory": "./dist", "binding": "ASSETS", "run_worker_first": true }
+}
